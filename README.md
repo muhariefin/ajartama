@@ -1,5 +1,7 @@
 # Ajartama — Simulasi Guru Pasca-PPG
 
+**Live:** https://ajartama.rancangajar.com
+
 Simulasi visual novel interaktif bercabang untuk pendidik pasca-PPG Indonesia yang mengintegrasikan **32 mata pelajaran (SD, SMP, SMA)**, **5 kondisi wilayah sekolah (`Daerah 3T`, `Desa`, `Kabupaten`, `Kota Kecil`, `Kota Besar`)**, **gaya bahasa Formal & Kasual**, serta **5 tingkatan register Martin Joos** (`Frozen`, `Formal`, `Consultative`, `Casual`, `Intimate`).
 
 ## Landasan Regulasi & Kompetensi
