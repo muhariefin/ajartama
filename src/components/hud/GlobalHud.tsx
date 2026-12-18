@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BookOpen,
   GraduationCap,
+  Info,
   Monitor,
   Moon,
   Music,
@@ -18,6 +19,7 @@ import { getSubjectProfile, resolveSchoolName } from '../../data/subjectDatabase
 import { getRegionProfile, REGION_DATABASE } from '../../data/regionDatabase';
 import { audioManager, REGIONAL_MUSIC_PALETTES } from '../../core/audioManager';
 import { CHARACTERS } from '../../data/characters';
+import { AboutModal } from '../modals/AboutModal';
 import { MusicThemeMode, SpeechStyle, ThemeMode } from '../../types/game';
 
 interface GlobalHudProps {
@@ -51,6 +53,8 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
     startNewGame,
     returnToTitle,
   } = useGameStore();
+
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const t = UI_STRINGS[locale];
   const profile = getSubjectProfile(selectedSubjectId);
@@ -448,19 +452,34 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
                 <button
                   type="button"
                   className="btn-secondary-glass compact-btn"
-                  onClick={returnToTitle}
+                  onClick={() => {
+                    setSettingsOpen(false);
+                    setAboutOpen(true);
+                  }}
                 >
-                  <GraduationCap size={15} />
-                  <span>{t.changeSubject}</span>
+                  <Info size={15} />
+                  <span>{t.aboutBtnLabel}</span>
                 </button>
-                <button
-                  type="button"
-                  className="btn-secondary-glass compact-btn"
-                  onClick={() => void startNewGame()}
-                >
-                  <RotateCcw size={15} />
-                  <span>{t.restartGame}</span>
-                </button>
+                {mode !== 'TITLE' && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn-secondary-glass compact-btn"
+                      onClick={returnToTitle}
+                    >
+                      <GraduationCap size={15} />
+                      <span>{t.changeSubject}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary-glass compact-btn"
+                      onClick={() => void startNewGame()}
+                    >
+                      <RotateCcw size={15} />
+                      <span>{t.restartGame}</span>
+                    </button>
+                  </>
+                )}
               </div>
               <button
                 type="button"
@@ -516,6 +535,11 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
           </div>
         </div>
       )}
+      <AboutModal
+        open={aboutOpen}
+        locale={locale}
+        onClose={() => setAboutOpen(false)}
+      />
     </>
   );
 }

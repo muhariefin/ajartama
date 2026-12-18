@@ -5,6 +5,7 @@ import {
   BookOpen,
   Building2,
   GraduationCap,
+  Info,
   MapPin,
   MessageSquare,
   Monitor,
@@ -27,6 +28,7 @@ import { CHARACTERS } from '../data/characters';
 import { generateSwotReport } from '../core/swotAnalyzer';
 import { assetUrl } from '../core/assetUrl';
 import { CertificateModal } from './modals/CertificateModal';
+import { AboutModal } from './modals/AboutModal';
 import { SchoolLevel, SpeechStyle, TeacherGender, ThemeMode } from '../types/game';
 
 const LEVELS: SchoolLevel[] = ['SD', 'SMP', 'SMA'];
@@ -66,6 +68,7 @@ export function TitleScreen() {
   } = useGameStore();
 
   const [certPreviewOpen, setCertPreviewOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const t = UI_STRINGS[locale];
   const activeProfile = getSubjectProfile(selectedSubjectId);
@@ -200,6 +203,17 @@ export function TitleScreen() {
                 EN
               </button>
             </div>
+
+            <button
+              type="button"
+              className="apple-toolbar-pill"
+              onClick={() => setAboutOpen(true)}
+              aria-label={t.aboutTitle}
+              title={t.aboutTitle}
+            >
+              <Info size={13} />
+              <span>{t.aboutBtnLabel}</span>
+            </button>
           </div>
         </div>
 
@@ -492,6 +506,11 @@ export function TitleScreen() {
           }}
         />
       )}
+      <AboutModal
+        open={aboutOpen}
+        locale={locale}
+        onClose={() => setAboutOpen(false)}
+      />
     </main>
   );
 }

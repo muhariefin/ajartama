@@ -144,10 +144,12 @@ export const UI_STRINGS: Record<
     musicAutoLabel: string;
     musicVolumeLabel: string;
     musicFreeNote: string;
+    aboutBtnLabel: string;
+    aboutTitle: string;
   }
 > = {
   id: {
-    badgeRole: 'PPG • UU No. 14/2005 • Permendikbudristek 19/2024 • Perdirjen GTK 2626/2023',
+    badgeRole: 'PPG • UU 14/2005 • Permendikbudristek 19/2024 • GTK 2626/2023',
     gameTitle: 'AJARTAMA',
     gameSubtitle:
       'Simulasi Guru Pasca-PPG: 32 Mapel × 5 Wilayah (3T–Kota Besar) × 5 Register Martin Joos',
@@ -230,6 +232,8 @@ export const UI_STRINGS: Record<
     musicAutoLabel: 'Otomatis (Ikuti Wilayah)',
     musicVolumeLabel: 'Volume Musik',
     musicFreeNote: 'Komposisi instrumen Nusantara bebas hak cipta (Web Audio sintetis)',
+    aboutBtnLabel: 'Tentang',
+    aboutTitle: 'Tentang Ajartama',
   },
   en: {
     badgeRole: 'PPG • Law No. 14/2005 • Reg. 19/2024 • DG GTK 2626/2023',
@@ -315,5 +319,7 @@ export const UI_STRINGS: Record<
     musicAutoLabel: 'Auto (Match Region)',
     musicVolumeLabel: 'Music Volume',
     musicFreeNote: 'Original copyright-free Nusantara Web Audio soundscape',
+    aboutBtnLabel: 'About',
+    aboutTitle: 'About Ajartama',
   },
 };
