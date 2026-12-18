@@ -3043,7 +3043,7 @@ body,
 
   .vn-scene-photo-card,
   .vn-scene-photo-card.compact-for-choices {
-    top: max(92px, calc(env(safe-area-inset-top) + 84px));
+    top: max(82px, calc(env(safe-area-inset-top) + 74px));
     left: 12px;
     right: 12px;
     width: auto;
@@ -3051,18 +3051,20 @@ body,
   }
 
   .vn-scene-photo-img {
-    max-height: 23dvh;
+    max-height: 17.5dvh;
   }
 
   .vn-portrait-slot.player-slot {
-    height: clamp(44dvh, 52dvh, 58dvh);
-    bottom: 18dvh;
+    height: clamp(38dvh, 44dvh, 48dvh);
+    bottom: 8dvh;
     left: -2vw;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.94) 12%, #000 24%);
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.94) 12%, #000 24%);
   }
 
   .vn-portrait-slot.npc-slot {
-    height: clamp(32dvh, 38dvh, 43dvh);
-    bottom: 24dvh;
+    height: clamp(30dvh, 35dvh, 40dvh);
+    bottom: 18dvh;
     right: 0;
   }
 
@@ -3120,8 +3122,8 @@ body,
     left: 10px;
     right: 10px;
     width: auto;
-    bottom: calc(27dvh + 16px);
-    max-height: 45dvh;
+    bottom: calc(21dvh + 14px);
+    max-height: 44dvh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     gap: 7px;
@@ -3231,7 +3233,12 @@ body,
 
   /* Campus Hub Short Landscape */
   .hub-top-banner {
-    padding: 5px 14px;
+    padding: 5px 158px 5px max(14px, env(safe-area-inset-left));
+    text-align: left;
+  }
+
+  .hub-sub-row {
+    justify-content: flex-start;
   }
 
   .hub-prompt-text {
@@ -3301,11 +3308,14 @@ body,
     padding: 2px 8px;
   }
 
-  .vn-scene-photo-card,
-  .vn-scene-photo-card.compact-for-choices {
+  .vn-scene-photo-card {
     top: 46px;
     width: clamp(190px, 32vw, 290px);
     border-radius: 12px;
+  }
+
+  .vn-scene-photo-card.compact-for-choices {
+    display: none;
   }
 
   .vn-scene-photo-caption {
@@ -3315,6 +3325,16 @@ body,
 
   .vn-text-box-wrapper {
     bottom: 8px;
+  }
+
+  .vn-text-box-wrapper.state-narration-choices {
+    left: max(12px, env(safe-area-inset-left));
+    width: 47%;
+  }
+
+  .vn-text-box-wrapper.state-dialogue-choices {
+    left: 49%;
+    right: max(12px, env(safe-area-inset-right));
   }
 
   .vn-text-box {
@@ -3349,11 +3369,20 @@ body,
   .vn-choice-stack {
     bottom: 8px;
     gap: 5px;
-    width: min(44vw, 390px);
+    width: 45vw;
+    max-width: 390px;
     max-height: calc(100dvh - 58px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding-right: 3px;
+  }
+
+  .vn-choice-stack.side-left {
+    left: max(12px, env(safe-area-inset-left));
+  }
+
+  .vn-choice-stack.side-right {
+    right: max(12px, env(safe-area-inset-right));
   }
 
   .vn-choice-header {
