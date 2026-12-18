@@ -3324,7 +3324,7 @@ body,
     padding: 9px 14px;
     border-radius: 18px;
     overflow: hidden;
-    grid-template-columns: 0.96fr 1.04fr;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
     grid-template-rows: auto auto auto auto 1fr auto;
     grid-template-areas:
       'head top'
@@ -3333,8 +3333,12 @@ body,
       'gender subjects'
       'preview subjects'
       'actions actions';
-    gap: 5px 10px;
+    gap: 6px 12px;
     align-items: center;
+  }
+
+  .title-card-wide > * {
+    min-width: 0;
   }
 
   .title-card-wide .ios-fs-hint {
@@ -3357,11 +3361,13 @@ body,
     display: flex;
     align-items: baseline;
     gap: 8px;
+    min-width: 0;
   }
 
   .title-heading {
     font-size: 19px;
     line-height: 1;
+    flex-shrink: 0;
   }
 
   .title-sub {
@@ -3370,14 +3376,17 @@ body,
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-width: 0;
   }
 
   .title-top-row {
     justify-content: flex-end;
+    flex-wrap: nowrap;
     gap: 4px;
   }
 
   .title-controls-cluster {
+    flex-wrap: nowrap;
     gap: 4px;
   }
 
@@ -3498,10 +3507,10 @@ body,
   }
 
   .subject-preview-bar {
-    align-self: stretch;
-    padding: 5px 9px;
+    align-self: start;
+    padding: 6px 9px;
     border-radius: 10px;
-    gap: 2px;
+    gap: 3px;
     justify-content: center;
   }
 
