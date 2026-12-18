@@ -102,6 +102,8 @@ export interface HubZoneConfig {
   label: LocalizedText;
   accentHex: string;
   svgPathData: string;
+  pinX: number;
+  pinY: number;
 }
 
 export interface CharacterDefinition {

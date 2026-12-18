@@ -47,7 +47,7 @@ export function CampusHub() {
         className="hub-base-img"
       />
 
-      {/* Layer 1: Synchronized Building Zone Highlight Overlay (Red / Cyan / Yellow) */}
+      {/* Layer 1: Subtle Zone Halo + Slowly Animated Apple Map Location Pointers */}
       <svg
         className="hub-zone-svg"
         viewBox="0 0 1600 900"
@@ -56,20 +56,71 @@ export function CampusHub() {
       >
         {Object.values(HUB_ZONES).map((zone) => {
           const isActive = activeZone?.id === zone.id;
+          const hasEligibleInZone = eligibleEpisodes.some((ep) => ep.hubZoneId === zone.id);
           return (
-            <path
-              key={zone.id}
-              d={zone.svgPathData}
-              className="hub-zone-path"
-              fill={zone.accentHex}
-              fillOpacity={isActive ? 0.44 : 0}
-              stroke={zone.accentHex}
-              strokeWidth={isActive ? 7 : 0}
-              strokeLinejoin="round"
-              style={{
-                filter: isActive ? `drop-shadow(0 0 18px ${zone.accentHex})` : 'none',
-              }}
-            />
+            <g key={zone.id}>
+              {/* Ultra-light breathing building halo (keeps artwork crystal clear) */}
+              <path
+                d={zone.svgPathData}
+                className={`hub-zone-path ${isActive ? 'active' : ''}`}
+                fill={zone.accentHex}
+                fillOpacity={isActive ? 0.11 : 0}
+                stroke={zone.accentHex}
+                strokeWidth={isActive ? 2.2 : 0}
+                strokeOpacity={isActive ? 0.72 : 0}
+                strokeLinejoin="round"
+                style={{
+                  filter: isActive ? `drop-shadow(0 0 10px ${zone.accentHex}88)` : 'none',
+                }}
+              />
+
+              {/* Subtle breathing waypoint dot for other zones that have active stories */}
+              {!isActive && hasEligibleInZone && (
+                <g transform={`translate(${zone.pinX}, ${zone.pinY})`} className="hub-waypoint-group">
+                  <circle
+                    r="16"
+                    fill={zone.accentHex}
+                    fillOpacity="0.22"
+                    className="hub-waypoint-pulse"
+                  />
+                  <circle
+                    r="7"
+                    fill={zone.accentHex}
+                    stroke="#ffffff"
+                    strokeWidth="2.5"
+                  />
+                </g>
+              )}
+
+              {/* Active slowly-floating Apple Maps style location pointer pin */}
+              {isActive && (
+                <g transform={`translate(${zone.pinX}, ${zone.pinY})`}>
+                  {/* Slow expanding ground ripple */}
+                  <circle
+                    r="18"
+                    fill="none"
+                    stroke={zone.accentHex}
+                    strokeWidth="2.5"
+                    className="hub-pin-ripple"
+                  />
+                  {/* Soft ground anchor shadow & dot */}
+                  <ellipse cx="0" cy="3" rx="14" ry="5" fill="rgba(0,0,0,0.28)" />
+                  <circle r="6" fill={zone.accentHex} stroke="#ffffff" strokeWidth="2.2" />
+
+                  {/* Gently floating teardrop map pointer */}
+                  <g className="hub-pin-float">
+                    <path
+                      d="M 0,-6 C -15,-22 -24,-34 -24,-48 C -24,-61.5 -13.2,-72 0,-72 C 13.2,-72 24,-61.5 24,-48 C 24,-34 15,-22 0,-6 Z"
+                      fill={zone.accentHex}
+                      stroke="#ffffff"
+                      strokeWidth="3.2"
+                      style={{ filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.34))' }}
+                    />
+                    <circle cx="0" cy="-48" r="8.5" fill="#ffffff" />
+                  </g>
+                </g>
+              )}
+            </g>
           );
         })}
       </svg>
@@ -112,17 +163,33 @@ export function CampusHub() {
               key={ep.id}
               type="button"
               className={`hub-token-btn ${isSelected ? 'selected' : ''}`}
-              style={isSelected ? { borderColor: '#ffffff' } : undefined}
+              style={
+                isSelected
+                  ? {
+                      borderColor: zone.accentHex,
+                      boxShadow: `0 0 0 3px ${zone.accentHex}44, 0 10px 24px rgba(0, 0, 0, 0.36)`,
+                    }
+                  : undefined
+              }
               onClick={() => selectHubEpisode(ep.id)}
               aria-pressed={isSelected}
               aria-label={`${ep.title[locale]} (${char.displayName})`}
               title={ep.title[locale]}
             >
-              <img src={char.avatarUrl} alt={char.displayName} className="hub-token-img" />
-              <span
-                className="hub-token-tint"
-                style={{ backgroundColor: zone.accentHex }}
-              />
+              <span className="hub-token-circle">
+                <img src={char.avatarUrl} alt={char.displayName} className="hub-token-img" />
+                <span
+                  className="hub-token-tint"
+                  style={{ backgroundColor: zone.accentHex }}
+                />
+              </span>
+              {isSelected && (
+                <span
+                  className="hub-token-pointer"
+                  style={{ borderTopColor: zone.accentHex }}
+                  aria-hidden="true"
+                />
+              )}
             </button>
           );
         })}

@@ -8,6 +8,8 @@ export const HUB_ZONES: Record<HubZoneId, HubZoneConfig> = {
     accentHex: '#D93829',
     svgPathData:
       'M 0,144 L 268,86 L 508,244 L 714,376 L 678,640 L 262,690 L 0,660 Z',
+    pinX: 352,
+    pinY: 366,
   },
   central_block: {
     id: 'central_block',
@@ -15,6 +17,8 @@ export const HUB_ZONES: Record<HubZoneId, HubZoneConfig> = {
     accentHex: '#2BBCE3',
     svgPathData:
       'M 680,414 L 1006,396 L 1112,456 L 1102,624 L 680,636 Z',
+    pinX: 895,
+    pinY: 452,
   },
   sports_annex: {
     id: 'sports_annex',
@@ -22,6 +26,8 @@ export const HUB_ZONES: Record<HubZoneId, HubZoneConfig> = {
     accentHex: '#E5C130',
     svgPathData:
       'M 1170,504 L 1366,434 L 1572,504 L 1540,636 L 1192,638 Z',
+    pinX: 1368,
+    pinY: 486,
   },
 };
 

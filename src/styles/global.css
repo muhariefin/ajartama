@@ -1074,7 +1074,125 @@ body,
 }
 
 .hub-zone-path {
-  transition: opacity 0.26s ease, filter 0.26s ease;
+  transition: fill-opacity 0.3s ease, stroke-opacity 0.3s ease, stroke-width 0.3s ease, filter 0.3s ease;
+}
+
+.hub-zone-path.active {
+  animation: hubZoneBreathe 3.4s ease-in-out infinite;
+}
+
+.hub-pin-float {
+  animation: hubPinBobSlow 2.8s ease-in-out infinite;
+}
+
+.hub-pin-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubPinRippleSlow 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hub-waypoint-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubWaypointPulseSlow 3.2s ease-in-out infinite;
+}
+
+.hub-token-pointer {
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  animation: hubCaretBobSlow 2.4s ease-in-out infinite;
+}
+
+/* Gentle, unhurried Apple pointer glide on all directional arrows */
+.gold-next-btn svg,
+.btn-primary-gold svg:last-child {
+  animation: pointerGlideSlow 2.4s ease-in-out infinite;
+}
+
+@keyframes hubZoneBreathe {
+  0%,
+  100% {
+    fill-opacity: 0.08;
+    stroke-opacity: 0.55;
+  }
+  50% {
+    fill-opacity: 0.14;
+    stroke-opacity: 0.85;
+  }
+}
+
+@keyframes hubPinBobSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes hubPinRippleSlow {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.85;
+  }
+  75%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+@keyframes hubWaypointPulseSlow {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.18;
+  }
+}
+
+@keyframes hubCaretBobSlow {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-50%) translateY(4px);
+  }
+}
+
+@keyframes pointerGlideSlow {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-zone-path.active,
+  .hub-pin-float,
+  .hub-pin-ripple,
+  .hub-waypoint-pulse,
+  .hub-token-pointer,
+  .gold-next-btn svg,
+  .btn-primary-gold svg:last-child {
+    animation: none;
+  }
 }
 
 .hub-top-banner {
@@ -1170,11 +1288,20 @@ body,
   border-radius: 50%;
   border: 3px solid #ffffff;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   background: #e5e7eb;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hub-token-circle {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .hub-token-btn:hover {
@@ -1182,28 +1309,32 @@ body,
 }
 
 .hub-token-btn.selected {
-  transform: scale(1.16);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.42), 0 12px 28px rgba(0, 0, 0, 0.48);
+  transform: scale(1.14);
 }
 
 .hub-token-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.08);
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 0.22s ease;
+}
+
+.hub-token-btn.selected .hub-token-img {
+  filter: grayscale(0%) contrast(1.02);
 }
 
 .hub-token-tint {
   position: absolute;
   inset: 0;
-  mix-blend-mode: multiply;
+  mix-blend-mode: soft-light;
   opacity: 0;
   transition: opacity 0.2s ease;
   pointer-events: none;
 }
 
 .hub-token-btn.selected .hub-token-tint {
-  opacity: 0.72;
+  opacity: 0.22;
 }
 
 .hub-card-wrap {
