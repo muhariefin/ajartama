@@ -266,11 +266,12 @@ body,
 }
 
 /* Apple HIG About Modal (Compact 2-Column Landscape Sheet) */
-.about-modal-panel {
+.modal-panel.about-modal-panel {
   width: min(860px, 94vw);
   max-height: 92dvh;
   padding: 16px 22px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .about-hero {
