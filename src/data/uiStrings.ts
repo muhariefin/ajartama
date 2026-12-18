@@ -137,13 +137,20 @@ export const UI_STRINGS: Record<
     studentIssueLabel: string;
     regReferenceTitle: string;
     joosReferenceTitle: string;
+    musicLabel: string;
+    musicOn: string;
+    musicOff: string;
+    musicStyleLabel: string;
+    musicAutoLabel: string;
+    musicVolumeLabel: string;
+    musicFreeNote: string;
   }
 > = {
   id: {
     badgeRole: 'PPG • UU No. 14/2005 • Permendikbudristek 19/2024 • Perdirjen GTK 2626/2023',
     gameTitle: 'AJARTAMA',
     gameSubtitle:
-      'Simulasi Guru Pasca-PPG: 32 Mapel SD/SMP/SMA × 5 Wilayah (3T–Kota Besar) × 5 Register Martin Joos',
+      'Simulasi Guru Pasca-PPG: 32 Mapel × 5 Wilayah (3T–Kota Besar) × 5 Register Martin Joos',
     selectLevelAndSubject: 'Pilih Jenjang & Mata Pelajaran',
     selectTeacherGender: 'Sosok Guru',
     maleTeacher: 'Guru Laki-laki',
@@ -216,12 +223,19 @@ export const UI_STRINGS: Record<
     studentIssueLabel: 'Kasus Khas Mapel',
     regReferenceTitle: 'Rujukan Regulasi PPG & Model Kompetensi Guru',
     joosReferenceTitle: 'Keselarasan 5 Tingkatan Register Martin Joos',
+    musicLabel: 'Musik Latar (Non-Copyright)',
+    musicOn: 'ON (Aktif)',
+    musicOff: 'OFF (Mati)',
+    musicStyleLabel: 'Nuansa Musik Lokasi Sosial',
+    musicAutoLabel: 'Otomatis (Ikuti Wilayah)',
+    musicVolumeLabel: 'Volume Musik',
+    musicFreeNote: 'Komposisi instrumen Nusantara bebas hak cipta (Web Audio sintetis)',
   },
   en: {
     badgeRole: 'PPG • Law No. 14/2005 • Reg. 19/2024 • DG GTK 2626/2023',
     gameTitle: 'AJARTAMA',
     gameSubtitle:
-      'Post-PPG Simulation: 32 SD/SMP/SMA Subjects × 5 School Regions (3T–Big City) × Martin Joos Registers',
+      'Post-PPG Simulation: 32 Subjects × 5 School Regions (3T–Big City) × Martin Joos Registers',
     selectLevelAndSubject: 'Choose School Level & Teaching Subject',
     selectTeacherGender: 'Teacher Persona',
     maleTeacher: 'Male Teacher',
@@ -294,5 +308,12 @@ export const UI_STRINGS: Record<
     studentIssueLabel: 'Subject Challenge',
     regReferenceTitle: 'PPG Regulations & National Competency Framework',
     joosReferenceTitle: 'Martin Joos 5 Speech Registers Alignment',
+    musicLabel: 'Background Music (Royalty-Free)',
+    musicOn: 'ON',
+    musicOff: 'OFF',
+    musicStyleLabel: 'Regional Soundscape',
+    musicAutoLabel: 'Auto (Match Region)',
+    musicVolumeLabel: 'Music Volume',
+    musicFreeNote: 'Original copyright-free Nusantara Web Audio soundscape',
   },
 };

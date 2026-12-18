@@ -344,15 +344,19 @@ export const useGameStore = create<GameStore>((set, get) => {
 
     initApp: () => {
       const settings = loadAccessibilitySettings();
-      audioManager.setMuted(settings.muted);
       const saved = loadGameSnapshot();
+      const resolvedRegion = saved?.region ?? settings.selectedRegion ?? DEFAULT_REGION_ID;
+      audioManager.setVolume(settings.musicVolume ?? 0.6);
+      audioManager.setRegionTheme(resolvedRegion, settings.musicTheme ?? 'auto');
+      audioManager.setMuted(settings.muted);
+      audioManager.setBgm('school_morning');
       set({
         settings,
         hasSavedGame: saved !== null,
         savedSubjectId: saved?.subjectId ?? null,
         selectedSubjectId: saved?.subjectId ?? DEFAULT_SUBJECT_ID,
         teacherGender: saved?.teacherGender ?? 'male',
-        selectedRegion: saved?.region ?? settings.selectedRegion ?? DEFAULT_REGION_ID,
+        selectedRegion: resolvedRegion,
         speechStyle: saved?.speechStyle ?? settings.speechStyle ?? 'formal',
         teacherName: saved?.teacherName ?? settings.teacherName ?? '',
         customSchoolName: saved?.customSchoolName ?? settings.customSchoolName ?? '',
@@ -389,6 +393,7 @@ export const useGameStore = create<GameStore>((set, get) => {
       audioManager.unlock();
       audioManager.playSfx('hub_select');
       const s = get();
+      audioManager.setRegionTheme(region, s.settings.musicTheme ?? 'auto');
       const nextSettings = { ...s.settings, selectedRegion: region };
       saveAccessibilitySettings(nextSettings);
       if (s.story) {
@@ -717,8 +722,14 @@ export const useGameStore = create<GameStore>((set, get) => {
     },
 
     updateSettings: (partial) => {
-      const next = { ...get().settings, ...partial };
+      const prev = get();
+      const next = { ...prev.settings, ...partial };
       if (partial.muted !== undefined) audioManager.setMuted(partial.muted);
+      if (partial.musicVolume !== undefined) audioManager.setVolume(partial.musicVolume);
+      if (partial.musicTheme !== undefined) {
+        audioManager.unlock();
+        audioManager.setRegionTheme(prev.selectedRegion, partial.musicTheme);
+      }
       saveAccessibilitySettings(next);
       set({ settings: next });
     },

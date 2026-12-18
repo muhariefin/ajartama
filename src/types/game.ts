@@ -8,6 +8,8 @@ export type SchoolLevel = 'SD' | 'SMP' | 'SMA';
 
 export type SchoolRegion = '3t' | 'desa' | 'kabupaten' | 'kota_kecil' | 'kota_besar';
 
+export type MusicThemeMode = 'auto' | SchoolRegion;
+
 export type SpeechStyle = 'formal' | 'casual';
 
 export type MartinJoosRegister =
@@ -171,6 +173,8 @@ export interface AccessibilitySettings {
   textScale: 1 | 1.15 | 1.3;
   instantText: boolean;
   muted: boolean;
+  musicTheme?: MusicThemeMode;
+  musicVolume?: number;
   themeMode: ThemeMode;
   teacherName?: string;
   customSchoolName?: string;

@@ -8,6 +8,7 @@ import {
   RotateCcw,
   Settings,
   Sun,
+  Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
@@ -15,8 +16,9 @@ import { useGameStore } from '../../store/useGameStore';
 import { UI_STRINGS } from '../../data/uiStrings';
 import { getSubjectProfile, resolveSchoolName } from '../../data/subjectDatabase';
 import { getRegionProfile, REGION_DATABASE } from '../../data/regionDatabase';
+import { audioManager, REGIONAL_MUSIC_PALETTES } from '../../core/audioManager';
 import { CHARACTERS } from '../../data/characters';
-import { SpeechStyle, ThemeMode } from '../../types/game';
+import { MusicThemeMode, SpeechStyle, ThemeMode } from '../../types/game';
 
 interface GlobalHudProps {
   effectiveTheme: 'light' | 'dark';
@@ -89,53 +91,54 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
         ? `${t.themeLabel}: ${t.themeLight}`
         : `${t.themeLabel}: ${t.themeDark}`;
 
+  const activePalette =
+    REGIONAL_MUSIC_PALETTES[
+      (settings.musicTheme && settings.musicTheme !== 'auto'
+        ? settings.musicTheme
+        : selectedRegion)
+    ] ?? REGIONAL_MUSIC_PALETTES.kabupaten;
+  const musicVolPct = Math.round((settings.musicVolume ?? 0.6) * 100);
+
   return (
     <>
       <div className="global-hud">
         <div className="global-hud-capsule">
           {mode !== 'TITLE' && (
-            <>
-              <button
-                type="button"
-                className="hud-icon-btn"
-                onClick={() => setBacklogOpen(!backlogOpen)}
-                aria-label={t.backlogTitle}
-                title={t.backlogTitle}
-              >
-                <BookOpen size={17} />
-              </button>
-
-              <button
-                type="button"
-                className="hud-icon-btn"
-                onClick={() => setSettingsOpen(!settingsOpen)}
-                aria-label={t.settingsTitle}
-                title={t.settingsTitle}
-              >
-                <Settings size={17} />
-              </button>
-
-              <button
-                type="button"
-                className="hud-icon-btn"
-                onClick={cycleTheme}
-                aria-label={themeTooltip}
-                title={themeTooltip}
-              >
-                <ThemeIcon size={17} />
-              </button>
-            </>
+            <button
+              type="button"
+              className="hud-icon-btn"
+              onClick={() => setBacklogOpen(!backlogOpen)}
+              aria-label={t.backlogTitle}
+              title={t.backlogTitle}
+            >
+              <BookOpen size={17} />
+            </button>
           )}
 
           <button
             type="button"
             className="hud-icon-btn"
-            onClick={toggleMute}
-            aria-label={settings.muted ? 'Unmute Audio' : 'Mute Audio'}
-            title={settings.muted ? 'Unmute (M)' : 'Mute (M)'}
+            onClick={() => {
+              audioManager.unlock();
+              setSettingsOpen(!settingsOpen);
+            }}
+            aria-label={t.settingsTitle}
+            title={t.settingsTitle}
           >
-            {settings.muted ? <VolumeX size={18} /> : <Music size={18} />}
+            <Settings size={17} />
           </button>
+
+          {mode !== 'TITLE' && (
+            <button
+              type="button"
+              className="hud-icon-btn"
+              onClick={cycleTheme}
+              aria-label={themeTooltip}
+              title={themeTooltip}
+            >
+              <ThemeIcon size={17} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -182,6 +185,86 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
                   {subjContent.phaseLabel} • {activeRegion.content[locale].shortLabel} •{' '}
                   {subjContent.teacherForum}
                 </div>
+              </div>
+            </div>
+
+            {/* Universal Music & Regional Non-Copyright Soundscape Controls */}
+            <div className="apple-settings-group">
+              <div className="setting-row">
+                <div className="music-label-col">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
+                    {settings.muted ? <VolumeX size={15} /> : <Music size={15} style={{ color: 'var(--apple-accent)' }} />}
+                    <span>{t.musicLabel}</span>
+                  </span>
+                  <small className="music-sub-note">
+                    {activePalette.label[locale]} • {activePalette.instrumentTag[locale]}
+                  </small>
+                </div>
+                <div className="apple-segmented" role="group" aria-label={t.musicLabel}>
+                  <button
+                    type="button"
+                    className={`apple-seg-btn ${!settings.muted ? 'active' : ''}`}
+                    onClick={() => {
+                      audioManager.unlock();
+                      updateSettings({ muted: false });
+                    }}
+                  >
+                    <Volume2 size={13} />
+                    <span>{t.musicOn}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`apple-seg-btn ${settings.muted ? 'active' : ''}`}
+                    onClick={() => updateSettings({ muted: true })}
+                  >
+                    <VolumeX size={13} />
+                    <span>{t.musicOff}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="setting-row" style={{ flexWrap: 'wrap' }}>
+                <span>{t.musicStyleLabel}</span>
+                <div className="apple-segmented" style={{ flexWrap: 'wrap' }}>
+                  {(
+                    [
+                      { id: 'auto', label: t.musicAutoLabel },
+                      ...REGION_DATABASE.map((r) => ({
+                        id: r.id as MusicThemeMode,
+                        label: r.content[locale].shortLabel,
+                      })),
+                    ] as { id: MusicThemeMode; label: string }[]
+                  ).map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`apple-seg-btn ${(settings.musicTheme ?? 'auto') === id ? 'active' : ''}`}
+                      onClick={() => updateSettings({ musicTheme: id })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <span>
+                  {t.musicVolumeLabel} ({musicVolPct}%)
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={musicVolPct}
+                  aria-label={t.musicVolumeLabel}
+                  className="apple-volume-slider"
+                  onChange={(e) => {
+                    const nextVol = Number(e.target.value) / 100;
+                    audioManager.unlock();
+                    updateSettings({ musicVolume: nextVol, muted: nextVol === 0 ? true : settings.muted });
+                  }}
+                />
               </div>
             </div>
 

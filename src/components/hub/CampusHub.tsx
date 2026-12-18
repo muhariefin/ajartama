@@ -42,7 +42,7 @@ export function CampusHub() {
     <main className="campus-hub" aria-label="Campus Hub">
       {/* Layer 0: Base Illustrated Campus Panorama */}
       <img
-        src={assetUrl('assets/hub/campus_base.webp?v=indo3')}
+        src={assetUrl('assets/hub/campus_base.webp?v=ajt2')}
         alt={effectiveSchool}
         className="hub-base-img"
       />

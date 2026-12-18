@@ -148,7 +148,7 @@ export function TitleScreen() {
   return (
     <main className="title-screen">
       <img
-        src={assetUrl('assets/hub/campus_base.webp?v=indo3')}
+        src={assetUrl('assets/hub/campus_base.webp?v=ajt2')}
         alt={effectiveSchoolName}
         className="title-bg"
       />

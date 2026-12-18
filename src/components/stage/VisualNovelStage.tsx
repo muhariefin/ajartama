@@ -8,6 +8,41 @@ import { getSubjectProfile, resolveSchoolName } from '../../data/subjectDatabase
 import { getRegionProfile } from '../../data/regionDatabase';
 import { MARTIN_JOOS_REGISTERS } from '../../data/registerMeta';
 
+type SocialStagingLayout =
+  | 'staging-classroom'
+  | 'staging-face-to-face'
+  | 'staging-open-social'
+  | 'staging-forum';
+
+function resolveSocialStaging(backgroundId: string): SocialStagingLayout {
+  if (
+    backgroundId === 'classroom_empty' ||
+    backgroundId === 'classroom_students' ||
+    backgroundId === 'science_lab'
+  ) {
+    return 'staging-classroom';
+  }
+  if (backgroundId === 'staffroom' || backgroundId === 'home_living') {
+    return 'staging-face-to-face';
+  }
+  if (backgroundId === 'debate_hall') {
+    return 'staging-forum';
+  }
+  return 'staging-open-social';
+}
+
+// Portraits angled subtly 3/4 right look directly toward the left partner when mirrored on the right slot.
+const FACES_SLIGHTLY_RIGHT = new Set([
+  'abby',
+  'anandita',
+  'anais',
+  'ethan',
+  'grace',
+  'maria',
+  'natalie',
+  'zoe',
+]);
+
 export function VisualNovelStage() {
   const {
     locale,
@@ -145,13 +180,44 @@ export function VisualNovelStage() {
   const showPlayerOnLeft =
     !leftChar && !(hasChoices && resolvedChoiceSide === 'left');
 
-  const dualActive = Boolean((leftChar || showPlayerOnLeft) && rightChar && speakerChar);
-  const leftDimmed =
-    leftChar !== null
-      ? dualActive && stageState.leftSlot?.characterId !== stageState.speakerId
-      : showPlayerOnLeft && Boolean(rightChar) && Boolean(speakerChar) && !hasChoices;
-  const rightDimmed =
-    Boolean(leftChar) && dualActive && stageState.rightSlot?.characterId !== stageState.speakerId;
+  const dualActive = Boolean((leftChar || showPlayerOnLeft) && rightChar);
+  const stagingLayout = resolveSocialStaging(stageState.backgroundId);
+
+  // Foreground vs Background depth assignment based on active speaker & social location
+  let leftDepth: 'role-foreground' | 'role-background' | 'role-balanced' = 'role-balanced';
+  let rightDepth: 'role-foreground' | 'role-background' | 'role-balanced' = 'role-balanced';
+
+  if (dualActive) {
+    if (leftChar) {
+      if (stageState.speakerId === leftChar.id) {
+        leftDepth = 'role-foreground';
+        rightDepth = 'role-background';
+      } else if (rightChar && stageState.speakerId === rightChar.id) {
+        leftDepth = 'role-background';
+        rightDepth = 'role-foreground';
+      } else {
+        // Narration with two NPCs: place left slightly foreground, right slightly midground for depth
+        leftDepth = 'role-foreground';
+        rightDepth = 'role-background';
+      }
+    } else if (showPlayerOnLeft && rightChar) {
+      if (stageState.speakerId === rightChar.id && !hasChoices) {
+        // NPC speaking to Teacher: NPC steps into crisp foreground, Teacher listens in warm midground
+        leftDepth = 'role-background';
+        rightDepth = 'role-foreground';
+      } else {
+        // Teacher deciding / narrating: Teacher leads foreground-left, NPC listens midground-right
+        leftDepth = 'role-foreground';
+        rightDepth = 'role-background';
+      }
+    }
+  } else {
+    leftDepth = 'role-foreground';
+    rightDepth = 'role-foreground';
+  }
+
+  const leftDimmed = dualActive && leftDepth === 'role-background';
+  const rightDimmed = dualActive && rightDepth === 'role-background';
 
   // General unblurred scene visual card for narration / general conversation beats without NPC portraits
   const sceneVisualPhotoUrl =
@@ -256,12 +322,14 @@ export function VisualNovelStage() {
         </figure>
       )}
 
-      {/* Z-10: Character Portrait Stage (Player Teacher on Left + NPC on Right / Dual NPCs) */}
-      <div className="vn-portraits-layer">
+      {/* Z-10: Proportional Social-Location Character Stage (Depan-Belakang & Berhadapan) */}
+      <div
+        className={`vn-portraits-layer ${stagingLayout} ${dualActive ? 'dual-cast' : 'solo-cast'}`}
+      >
         {leftChar && (
           <div
             key={`left-${leftChar.id}`}
-            className={`vn-portrait-slot left ${leftDimmed ? 'dimmed' : ''}`}
+            className={`vn-portrait-slot npc-slot left ${leftDepth} ${leftDimmed ? 'dimmed' : ''}`}
           >
             <img
               src={leftChar.portraitUrl}
@@ -274,7 +342,7 @@ export function VisualNovelStage() {
         {showPlayerOnLeft && (
           <div
             key={`player-${playerChar.id}`}
-            className={`vn-portrait-slot left player-slot ${leftDimmed ? 'dimmed' : ''}`}
+            className={`vn-portrait-slot left player-slot ${leftDepth} ${leftDimmed ? 'dimmed' : ''}`}
           >
             <img
               src={playerChar.portraitUrl}
@@ -287,12 +355,14 @@ export function VisualNovelStage() {
         {rightChar && (
           <div
             key={`right-${rightChar.id}`}
-            className={`vn-portrait-slot right ${rightDimmed ? 'dimmed' : ''}`}
+            className={`vn-portrait-slot npc-slot right ${rightDepth} ${rightDimmed ? 'dimmed' : ''}`}
           >
             <img
               src={rightChar.portraitUrl}
               alt={rightChar.displayName}
-              className="vn-portrait-img"
+              className={`vn-portrait-img ${
+                dualActive && FACES_SLIGHTLY_RIGHT.has(rightChar.id) ? 'face-inward' : ''
+              }`}
             />
           </div>
         )}
@@ -302,7 +372,15 @@ export function VisualNovelStage() {
       <div className="vn-dialogue-region">
         <div className={`vn-text-box-wrapper ${boxStateClass}`}>
           {speakerChar && (
-            <div className="vn-speaker-pill">{speakerChar.displayName}</div>
+            <div
+              className={`vn-speaker-row ${
+                rightChar && stageState.speakerId === rightChar.id && (!leftChar || stageState.speakerId !== leftChar.id)
+                  ? 'align-right'
+                  : 'align-left'
+              }`}
+            >
+              <div className="vn-speaker-pill">{speakerChar.displayName}</div>
+            </div>
           )}
           <div
             className="vn-text-box"

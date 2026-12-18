@@ -54,6 +54,8 @@ export function loadAccessibilitySettings(): AccessibilitySettings {
     textScale: 1,
     instantText: false,
     muted: false,
+    musicTheme: 'auto',
+    musicVolume: 0.6,
     themeMode: 'system',
     teacherName: '',
     customSchoolName: '',

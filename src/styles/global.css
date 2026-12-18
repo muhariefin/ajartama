@@ -247,6 +247,24 @@ body,
   transform: translateX(20px);
 }
 
+.music-label-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.music-sub-note {
+  font-size: 11px;
+  color: var(--apple-text-tertiary);
+  line-height: 1.25;
+}
+
+.apple-volume-slider {
+  width: clamp(130px, 28vw, 190px);
+  accent-color: var(--apple-accent);
+  cursor: pointer;
+}
+
 /* ============================================================================
    GLOBAL HUD (Apple Translucent Floating Capsule)
 ============================================================================ */
@@ -1390,30 +1408,101 @@ body,
 .vn-portrait-slot {
   position: absolute;
   bottom: 0;
-  height: clamp(78dvh, 92dvh, 96dvh);
   width: auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
-  animation: portraitIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+  transition:
+    opacity 0.3s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.32s ease,
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: portraitIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vn-portrait-slot.right {
-  right: clamp(-3vw, 2vw, 6vw);
-}
-
-.vn-portrait-slot.left {
-  left: clamp(2vw, 6vw, 13vw);
+/* Harmonized 1:1 human head & shoulder proportion between 1:1 NPC busts and waist-up Teacher portraits */
+.vn-portrait-slot.npc-slot {
+  bottom: clamp(18dvh, 21dvh, 24dvh);
+  height: clamp(46dvh, 54dvh, 59dvh);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.94) 10%, #000 20%);
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.94) 10%, #000 20%);
 }
 
 .vn-portrait-slot.player-slot {
-  left: clamp(1vw, 3vw, 6vw);
-  height: clamp(74dvh, 86dvh, 92dvh);
+  bottom: clamp(-10dvh, -8dvh, -4dvh);
+  height: clamp(80dvh, 88dvh, 94dvh);
+}
+
+/* Default horizontal grounding with generous center breathing room */
+.vn-portrait-slot.left {
+  left: clamp(2.5vw, 5vw, 8vw);
+}
+
+.vn-portrait-slot.right {
+  right: clamp(2.5vw, 5vw, 8vw);
+}
+
+/* Social-location specific spatial staging */
+.vn-portraits-layer.staging-classroom.dual-cast .vn-portrait-slot.left {
+  left: clamp(2.5vw, 4.5vw, 7.5vw);
+}
+.vn-portraits-layer.staging-classroom.dual-cast .vn-portrait-slot.right {
+  right: clamp(2.5vw, 5vw, 8.5vw);
+}
+
+.vn-portraits-layer.staging-face-to-face.dual-cast .vn-portrait-slot.left {
+  left: clamp(4vw, 7vw, 11vw);
+}
+.vn-portraits-layer.staging-face-to-face.dual-cast .vn-portrait-slot.right {
+  right: clamp(4vw, 7vw, 11vw);
+}
+
+.vn-portraits-layer.staging-open-social.dual-cast .vn-portrait-slot.left {
+  left: clamp(1.8vw, 3.5vw, 6.5vw);
+}
+.vn-portraits-layer.staging-open-social.dual-cast .vn-portrait-slot.right {
+  right: clamp(2vw, 4vw, 7.5vw);
+}
+
+.vn-portraits-layer.staging-forum.dual-cast .vn-portrait-slot.left {
+  left: clamp(3vw, 6vw, 10vw);
+}
+.vn-portraits-layer.staging-forum.dual-cast .vn-portrait-slot.right {
+  right: clamp(3vw, 6vw, 10vw);
+}
+
+/* Solo NPC (e.g. when choices occupy left): keep comfortably framed on right */
+.vn-portraits-layer.solo-cast .vn-portrait-slot.right {
+  right: clamp(5vw, 9vw, 14vw);
+}
+
+/* Depan-Belakang cinematic depth planes */
+.vn-portrait-slot.role-foreground {
+  z-index: 15;
+  transform: translate3d(0, 0.8dvh, 0) scale(1.03);
+}
+
+.vn-portrait-slot.role-background {
+  z-index: 11;
+  transform: translate3d(0, -1.2dvh, 0) scale(0.92);
+}
+
+.vn-portraits-layer.staging-face-to-face .vn-portrait-slot.role-background {
+  transform: translate3d(0, -0.8dvh, 0) scale(0.95);
+}
+
+.vn-portraits-layer.staging-open-social .vn-portrait-slot.role-foreground {
+  transform: translate3d(0, 1.2dvh, 0) scale(1.05);
+}
+
+.vn-portraits-layer.staging-open-social .vn-portrait-slot.role-background {
+  transform: translate3d(0, -2dvh, 0) scale(0.88);
 }
 
 .vn-portrait-slot.dimmed {
-  filter: brightness(0.78) saturate(0.9);
+  filter: brightness(0.82) saturate(0.9);
 }
 
 .vn-portrait-img {
@@ -1422,7 +1511,12 @@ body,
   max-width: none;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.34));
+  transition: transform 0.25s ease;
+}
+
+.vn-portrait-img.face-inward {
+  transform: scaleX(-1);
 }
 
 .vn-dialogue-region {
@@ -1460,11 +1554,26 @@ body,
   width: 53%;
 }
 
+.vn-speaker-row {
+  display: flex;
+  width: 100%;
+}
+
+.vn-speaker-row.align-left {
+  justify-content: flex-start;
+  padding-left: 16px;
+}
+
+.vn-speaker-row.align-right {
+  justify-content: flex-end;
+  padding-right: 18px;
+}
+
 .vn-speaker-pill {
   display: inline-block;
-  margin-left: 16px;
   padding: 5px 18px 6px;
   min-width: 112px;
+  text-align: center;
   background: var(--apple-accent);
   color: #ffffff;
   font-size: clamp(12.5px, 2.15dvh, 16px);

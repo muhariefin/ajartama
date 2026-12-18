@@ -85,7 +85,7 @@ export function TermSummaryScreen() {
   return (
     <main className="summary-screen">
       <img
-        src={assetUrl('assets/bg/school_exterior.webp?v=indo3')}
+        src={assetUrl('assets/bg/school_exterior.webp?v=ajt2')}
         alt=""
         aria-hidden="true"
         className="vn-bg-img blurred"
