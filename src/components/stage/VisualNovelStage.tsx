@@ -377,33 +377,72 @@ export function VisualNovelStage() {
         )}
       </div>
 
-      {/* Z-25 / Z-40: Dialogue / Narration Box + Choice Stack IN FRONT + Gold Next CTA */}
+      {/* Z-25 / Z-40: Unified Safe-Area Bottom Dock (Zero-Overlap Dialogue + Choice Grid) */}
       <div className="vn-dialogue-region">
-        <div className={`vn-text-box-wrapper ${boxStateClass}`}>
-          {speakerChar && (
+        <div
+          className={`vn-bottom-dock ${
+            hasChoices ? `with-choices choice-${resolvedChoiceSide}` : 'no-choices'
+          } ${boxStateClass}`}
+        >
+          <div className={`vn-text-box-wrapper ${boxStateClass}`}>
+            {speakerChar && (
+              <div
+                className={`vn-speaker-row ${
+                  rightChar &&
+                  stageState.speakerId === rightChar.id &&
+                  (!leftChar || stageState.speakerId !== leftChar.id)
+                    ? 'align-right'
+                    : 'align-left'
+                }`}
+              >
+                <div className="vn-speaker-pill">{speakerChar.displayName}</div>
+              </div>
+            )}
             <div
-              className={`vn-speaker-row ${
-                rightChar && stageState.speakerId === rightChar.id && (!leftChar || stageState.speakerId !== leftChar.id)
-                  ? 'align-right'
-                  : 'align-left'
-              }`}
+              className="vn-text-box"
+              role="button"
+              tabIndex={0}
+              onClick={handleBoxTap}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') handleBoxTap();
+              }}
             >
-              <div className="vn-speaker-pill">{speakerChar.displayName}</div>
+              <p className="vn-text-content" aria-live="polite">
+                {renderFormattedText(displayedText)}
+              </p>
+            </div>
+          </div>
+
+          {hasChoices && (
+            <div
+              key={`choices-${beatId}`}
+              className={`vn-choice-stack side-${resolvedChoiceSide}`}
+              role="group"
+              aria-label={t.playerChoiceHeading(playerChar.displayName)}
+            >
+              <div className="vn-choice-header">
+                <img
+                  src={playerChar.avatarUrl}
+                  alt={playerChar.displayName}
+                  className="vn-choice-header-avatar"
+                />
+                <span>{t.playerChoiceHeading(playerChar.displayName)}</span>
+              </div>
+
+              {currentChoices.map((choice, idx) => (
+                <button
+                  key={choice.index}
+                  type="button"
+                  disabled={choicesLocked}
+                  className="vn-choice-pill"
+                  onClick={() => selectChoice(choice.index)}
+                >
+                  <span className="vn-choice-num">{idx + 1}</span>
+                  <span className="vn-choice-label">{choice.text}</span>
+                </button>
+              ))}
             </div>
           )}
-          <div
-            className="vn-text-box"
-            role="button"
-            tabIndex={0}
-            onClick={handleBoxTap}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') handleBoxTap();
-            }}
-          >
-            <p className="vn-text-content" aria-live="polite">
-              {renderFormattedText(displayedText)}
-            </p>
-          </div>
         </div>
 
         {currentChoices.length === 0 && (
@@ -415,37 +454,6 @@ export function VisualNovelStage() {
           >
             <ArrowRight size={30} strokeWidth={2.8} />
           </button>
-        )}
-
-        {hasChoices && (
-          <div
-            key={`choices-${beatId}`}
-            className={`vn-choice-stack side-${resolvedChoiceSide}`}
-            role="group"
-            aria-label={t.playerChoiceHeading(playerChar.displayName)}
-          >
-            <div className="vn-choice-header">
-              <img
-                src={playerChar.avatarUrl}
-                alt={playerChar.displayName}
-                className="vn-choice-header-avatar"
-              />
-              <span>{t.playerChoiceHeading(playerChar.displayName)}</span>
-            </div>
-
-            {currentChoices.map((choice, idx) => (
-              <button
-                key={choice.index}
-                type="button"
-                disabled={choicesLocked}
-                className="vn-choice-pill"
-                onClick={() => selectChoice(choice.index)}
-              >
-                <span className="vn-choice-num">{idx + 1}</span>
-                <span className="vn-choice-label">{choice.text}</span>
-              </button>
-            ))}
-          </div>
         )}
       </div>
     </main>

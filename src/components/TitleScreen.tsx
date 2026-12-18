@@ -336,12 +336,11 @@ export function TitleScreen() {
         </div>
 
         {/* Row 3: Teacher Gender (Male/Female) + School Level Tabs (SD/SMP/SMA) */}
-        <div className="title-setup-row">
-          <div
-            className="gender-picker-row"
-            role="radiogroup"
-            aria-label={t.selectTeacherGender}
-          >
+        <div
+          className="gender-picker-row"
+          role="radiogroup"
+          aria-label={t.selectTeacherGender}
+        >
             {genderOptions.map((opt) => {
               const isSelected = teacherGender === opt.id;
               return (
@@ -396,7 +395,6 @@ export function TitleScreen() {
               );
             })}
           </div>
-        </div>
 
         {/* Subject Teacher Selector Grid */}
         <div className="subject-grid" role="listbox" aria-label={t.selectLevelAndSubject}>
