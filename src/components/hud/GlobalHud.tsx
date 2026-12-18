@@ -3,6 +3,8 @@ import {
   BookOpen,
   GraduationCap,
   Info,
+  Maximize2,
+  Minimize2,
   Monitor,
   Moon,
   Music,
@@ -18,6 +20,7 @@ import { UI_STRINGS } from '../../data/uiStrings';
 import { getSubjectProfile, resolveSchoolName } from '../../data/subjectDatabase';
 import { getRegionProfile, REGION_DATABASE } from '../../data/regionDatabase';
 import { audioManager, REGIONAL_MUSIC_PALETTES } from '../../core/audioManager';
+import { useFullscreen } from '../../core/useFullscreen';
 import { CHARACTERS } from '../../data/characters';
 import { AboutModal } from '../modals/AboutModal';
 import { MusicThemeMode, SpeechStyle, ThemeMode } from '../../types/game';
@@ -55,6 +58,13 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
   } = useGameStore();
 
   const [aboutOpen, setAboutOpen] = useState(false);
+  const {
+    isFullscreen,
+    supported: fullscreenSupported,
+    enterFullscreen,
+    exitFullscreen,
+    toggleFullscreen,
+  } = useFullscreen();
 
   const t = UI_STRINGS[locale];
   const profile = getSubjectProfile(selectedSubjectId);
@@ -65,16 +75,21 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
     teacherGender === 'male' ? CHARACTERS.player_male : CHARACTERS.player_female;
   const displayTeacher = teacherName.trim() || playerChar.displayName;
 
-  // Keyboard M to mute/unmute
+  // Keyboard M to mute/unmute, F to toggle fullscreen
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 'm' && !(e.target instanceof HTMLInputElement)) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const key = e.key.toLowerCase();
+      if (key === 'm') {
         toggleMute();
+      } else if (key === 'f' && fullscreenSupported && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        void toggleFullscreen();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [toggleMute]);
+  }, [toggleMute, toggleFullscreen, fullscreenSupported]);
 
   const cycleTheme = () => {
     const order: ThemeMode[] = ['system', 'light', 'dark'];
@@ -116,6 +131,19 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
               title={t.backlogTitle}
             >
               <BookOpen size={17} />
+            </button>
+          )}
+
+          {mode !== 'TITLE' && fullscreenSupported && (
+            <button
+              type="button"
+              className={`hud-icon-btn ${isFullscreen ? 'active' : ''}`}
+              onClick={() => void toggleFullscreen()}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+            >
+              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
           )}
 
@@ -322,6 +350,30 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
                   ))}
                 </div>
               </div>
+
+              {fullscreenSupported && (
+                <div className="setting-row">
+                  <span>{t.fullscreenLabel}</span>
+                  <div className="apple-segmented" role="group" aria-label={t.fullscreenLabel}>
+                    <button
+                      type="button"
+                      className={`apple-seg-btn ${isFullscreen ? 'active' : ''}`}
+                      onClick={() => void enterFullscreen()}
+                    >
+                      <Maximize2 size={13} />
+                      <span>{t.fullscreenOn}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`apple-seg-btn ${!isFullscreen ? 'active' : ''}`}
+                      onClick={() => void exitFullscreen()}
+                    >
+                      <Minimize2 size={13} />
+                      <span>{t.fullscreenOff}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className="setting-row">
                 <span>{t.selectTeacherGender}</span>

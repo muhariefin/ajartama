@@ -7,7 +7,9 @@ import {
   GraduationCap,
   Info,
   MapPin,
+  Maximize2,
   MessageSquare,
+  Minimize2,
   Monitor,
   Moon,
   RotateCcw,
@@ -27,6 +29,7 @@ import { getRegionProfile, REGION_DATABASE } from '../data/regionDatabase';
 import { CHARACTERS } from '../data/characters';
 import { generateSwotReport } from '../core/swotAnalyzer';
 import { assetUrl } from '../core/assetUrl';
+import { useFullscreen } from '../core/useFullscreen';
 import { CertificateModal } from './modals/CertificateModal';
 import { AboutModal } from './modals/AboutModal';
 import { SchoolLevel, SpeechStyle, TeacherGender, ThemeMode } from '../types/game';
@@ -69,6 +72,7 @@ export function TitleScreen() {
 
   const [certPreviewOpen, setCertPreviewOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const { isFullscreen, supported: fullscreenSupported, toggleFullscreen } = useFullscreen();
 
   const t = UI_STRINGS[locale];
   const activeProfile = getSubjectProfile(selectedSubjectId);
@@ -214,6 +218,19 @@ export function TitleScreen() {
               <Info size={13} />
               <span>{t.aboutBtnLabel}</span>
             </button>
+
+            {fullscreenSupported && (
+              <button
+                type="button"
+                className={`apple-toolbar-pill icon-only ${isFullscreen ? 'active' : ''}`}
+                onClick={() => void toggleFullscreen()}
+                aria-pressed={isFullscreen}
+                aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+                title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              >
+                {isFullscreen ? <Minimize2 size={13.5} /> : <Maximize2 size={13.5} />}
+              </button>
+            )}
           </div>
         </div>
 

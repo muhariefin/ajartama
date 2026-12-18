@@ -490,6 +490,11 @@ body,
   transform: scale(0.94);
 }
 
+.hud-icon-btn.active {
+  background: var(--apple-accent-soft);
+  color: var(--apple-accent-text);
+}
+
 /* ============================================================================
    TITLE SCREEN (Apple Frosted Glass Setup Sheet)
 ============================================================================ */
@@ -588,6 +593,18 @@ body,
 
 .apple-toolbar-pill:active {
   transform: scale(0.97);
+}
+
+.apple-toolbar-pill.icon-only {
+  width: 32px;
+  padding: 0;
+}
+
+.apple-toolbar-pill.active {
+  background: var(--apple-accent-soft);
+  border-color: var(--apple-accent-border);
+  color: var(--apple-accent-text);
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.16);
 }
 
 .title-crest-badge {

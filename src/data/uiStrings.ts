@@ -146,6 +146,11 @@ export const UI_STRINGS: Record<
     musicFreeNote: string;
     aboutBtnLabel: string;
     aboutTitle: string;
+    fullscreenLabel: string;
+    fullscreenEnter: string;
+    fullscreenExit: string;
+    fullscreenOn: string;
+    fullscreenOff: string;
   }
 > = {
   id: {
@@ -234,6 +239,11 @@ export const UI_STRINGS: Record<
     musicFreeNote: 'Komposisi instrumen Nusantara bebas hak cipta (Web Audio sintetis)',
     aboutBtnLabel: 'Tentang',
     aboutTitle: 'Tentang Ajartama',
+    fullscreenLabel: 'Layar Penuh',
+    fullscreenEnter: 'Aktifkan Layar Penuh (F)',
+    fullscreenExit: 'Keluar Layar Penuh (Esc / F)',
+    fullscreenOn: 'Penuh (ON)',
+    fullscreenOff: 'Normal (OFF)',
   },
   en: {
     badgeRole: 'PPG • Law No. 14/2005 • Reg. 19/2024 • DG GTK 2626/2023',
@@ -321,5 +331,10 @@ export const UI_STRINGS: Record<
     musicFreeNote: 'Original copyright-free Nusantara Web Audio soundscape',
     aboutBtnLabel: 'About',
     aboutTitle: 'About Ajartama',
+    fullscreenLabel: 'Fullscreen',
+    fullscreenEnter: 'Enter Fullscreen (F)',
+    fullscreenExit: 'Exit Fullscreen (Esc / F)',
+    fullscreenOn: 'Full (ON)',
+    fullscreenOff: 'Normal (OFF)',
   },
 };
