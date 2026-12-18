@@ -1,0 +1,19 @@
+{
+  "name": "Ajartama — Simulasi Guru Pasca-PPG",
+  "short_name": "Ajartama",
+  "description": "Simulasi interaktif 4 kompetensi guru pasca-PPG lintas 32 mapel, 5 wilayah Indonesia, dan 5 register Martin Joos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

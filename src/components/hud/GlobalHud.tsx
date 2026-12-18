@@ -61,6 +61,8 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
   const {
     isFullscreen,
     supported: fullscreenSupported,
+    iosHintOpen,
+    dismissIosHint,
     enterFullscreen,
     exitFullscreen,
     toggleFullscreen,
@@ -134,7 +136,7 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
             </button>
           )}
 
-          {mode !== 'TITLE' && fullscreenSupported && (
+          {mode !== 'TITLE' && (
             <button
               type="button"
               className={`hud-icon-btn ${isFullscreen ? 'active' : ''}`}
@@ -351,29 +353,32 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
                 </div>
               </div>
 
-              {fullscreenSupported && (
-                <div className="setting-row">
+              <div className="setting-row" style={{ flexWrap: 'wrap' }}>
+                <div className="music-label-col">
                   <span>{t.fullscreenLabel}</span>
-                  <div className="apple-segmented" role="group" aria-label={t.fullscreenLabel}>
-                    <button
-                      type="button"
-                      className={`apple-seg-btn ${isFullscreen ? 'active' : ''}`}
-                      onClick={() => void enterFullscreen()}
-                    >
-                      <Maximize2 size={13} />
-                      <span>{t.fullscreenOn}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className={`apple-seg-btn ${!isFullscreen ? 'active' : ''}`}
-                      onClick={() => void exitFullscreen()}
-                    >
-                      <Minimize2 size={13} />
-                      <span>{t.fullscreenOff}</span>
-                    </button>
-                  </div>
+                  {(!fullscreenSupported || iosHintOpen) && (
+                    <small className="music-sub-note">{t.fullscreenIosHint}</small>
+                  )}
                 </div>
-              )}
+                <div className="apple-segmented" role="group" aria-label={t.fullscreenLabel}>
+                  <button
+                    type="button"
+                    className={`apple-seg-btn ${isFullscreen ? 'active' : ''}`}
+                    onClick={() => void enterFullscreen()}
+                  >
+                    <Maximize2 size={13} />
+                    <span>{t.fullscreenOn}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`apple-seg-btn ${!isFullscreen ? 'active' : ''}`}
+                    onClick={() => void exitFullscreen()}
+                  >
+                    <Minimize2 size={13} />
+                    <span>{t.fullscreenOff}</span>
+                  </button>
+                </div>
+              </div>
 
               <div className="setting-row">
                 <span>{t.selectTeacherGender}</span>
@@ -592,6 +597,15 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
         locale={locale}
         onClose={() => setAboutOpen(false)}
       />
+
+      {iosHintOpen && mode !== 'TITLE' && (
+        <div className="ios-fs-floating" role="status">
+          <span>{t.fullscreenIosHint}</span>
+          <button type="button" className="ios-fs-close" onClick={dismissIosHint}>
+            {t.close}
+          </button>
+        </div>
+      )}
     </>
   );
 }

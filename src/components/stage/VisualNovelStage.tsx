@@ -244,7 +244,16 @@ export function VisualNovelStage() {
   const t = UI_STRINGS[locale];
 
   return (
-    <main className="vn-stage" aria-label="Story Scene">
+    <main
+      className="vn-stage"
+      aria-label="Story Scene"
+      onClick={(e) => {
+        if (currentChoices.length > 0) return;
+        const target = e.target as HTMLElement;
+        if (target.closest('button, a, .vn-text-box, .vn-choice-stack, .vn-register-pill')) return;
+        handleBoxTap();
+      }}
+    >
       {/* Z-0: Blurred Depth-of-Field Background */}
       <img
         key={stageState.backgroundId}

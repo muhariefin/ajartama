@@ -72,7 +72,12 @@ export function TitleScreen() {
 
   const [certPreviewOpen, setCertPreviewOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const { isFullscreen, supported: fullscreenSupported, toggleFullscreen } = useFullscreen();
+  const {
+    isFullscreen,
+    iosHintOpen,
+    dismissIosHint,
+    toggleFullscreen,
+  } = useFullscreen();
 
   const t = UI_STRINGS[locale];
   const activeProfile = getSubjectProfile(selectedSubjectId);
@@ -219,20 +224,27 @@ export function TitleScreen() {
               <span>{t.aboutBtnLabel}</span>
             </button>
 
-            {fullscreenSupported && (
-              <button
-                type="button"
-                className={`apple-toolbar-pill icon-only ${isFullscreen ? 'active' : ''}`}
-                onClick={() => void toggleFullscreen()}
-                aria-pressed={isFullscreen}
-                aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
-                title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
-              >
-                {isFullscreen ? <Minimize2 size={13.5} /> : <Maximize2 size={13.5} />}
-              </button>
-            )}
+            <button
+              type="button"
+              className={`apple-toolbar-pill icon-only ${isFullscreen ? 'active' : ''}`}
+              onClick={() => void toggleFullscreen()}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+            >
+              {isFullscreen ? <Minimize2 size={13.5} /> : <Maximize2 size={13.5} />}
+            </button>
           </div>
         </div>
+
+        {iosHintOpen && (
+          <div className="ios-fs-hint" role="status">
+            <span>{t.fullscreenIosHint}</span>
+            <button type="button" className="ios-fs-close" onClick={dismissIosHint}>
+              {t.close}
+            </button>
+          </div>
+        )}
 
         {/* Title + Subtitle */}
         <div className="title-header-block">

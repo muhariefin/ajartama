@@ -151,6 +151,7 @@ export const UI_STRINGS: Record<
     fullscreenExit: string;
     fullscreenOn: string;
     fullscreenOff: string;
+    fullscreenIosHint: string;
   }
 > = {
   id: {
@@ -244,6 +245,8 @@ export const UI_STRINGS: Record<
     fullscreenExit: 'Keluar Layar Penuh (Esc / F)',
     fullscreenOn: 'Penuh (ON)',
     fullscreenOff: 'Normal (OFF)',
+    fullscreenIosHint:
+      'Di iPhone Safari: ketuk ikon Bagikan (Share) → "Tambah ke Layar Utama" agar Ajartama terbuka layar penuh tanpa bilah browser.',
   },
   en: {
     badgeRole: 'PPG • Law No. 14/2005 • Reg. 19/2024 • DG GTK 2626/2023',
@@ -336,5 +339,7 @@ export const UI_STRINGS: Record<
     fullscreenExit: 'Exit Fullscreen (Esc / F)',
     fullscreenOn: 'Full (ON)',
     fullscreenOff: 'Normal (OFF)',
+    fullscreenIosHint:
+      'On iPhone Safari: tap Share → "Add to Home Screen" to launch Ajartama in true edge-to-edge fullscreen.',
   },
 };
